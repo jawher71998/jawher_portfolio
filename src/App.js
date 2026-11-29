@@ -233,7 +233,7 @@ const TXT = {
   fr: {
     navLinks: ["Accueil","À propos","Mes Études","Stages","Certifications","Compétences","Projets","Contact"],
     heroBadgeText: "Disponible pour de nouvelles opportunités",
-    heroTyped: "Data Analyst & Développeur Web | QA Testeur Junior",
+    heroTyped: "Data Analyst Junior",
     heroButtons: [["folder","Projets","#projects"],["mail","Contact","#contact"],["linkedin","LinkedIn","https://linkedin.com/in/jawher-sbabti"],["github","GitHub","https://github.com/jawher71998"],["document","CV (FR)",`${process.env.PUBLIC_URL}/CV_Jawher_Sbabti.pdf`],["document","CV (EN)",`${process.env.PUBLIC_URL}/CV_Jawher_Sbabti_EN.pdf`]],
     heroStats: [["4","Stages"],["6","Certifications"],["950","Score TOSA"],["2","Diplômes"]],
     aboutTitle: "À propos de moi", aboutSub: "Mon parcours, mes valeurs et ma vision",
@@ -258,14 +258,14 @@ const TXT = {
     errEmail: "Cette adresse email n'est pas valide. Vérifiez-la et réessayez.",
     errSend: "L'envoi a échoué. Réessayez, ou écrivez-moi directement à ",
     okSend: "Merci ! Je vous réponds dès que possible.",
-    footerRole: "Data Analyst & Développeur Web | QA Testeur Junior",
+    footerRole: "Data Analyst Junior",
     footerTagline: "en Tunisie • Built with React.js",
     scrollTop: "Retour en haut",
   },
   en: {
     navLinks: ["Home","About","Education","Internships","Certifications","Skills","Projects","Contact"],
     heroBadgeText: "Available for new opportunities",
-    heroTyped: "Data Analyst & Web Developer | Junior QA Tester",
+    heroTyped: "Junior Data Analyst",
     heroButtons: [["folder","Projects","#projects"],["mail","Contact","#contact"],["linkedin","LinkedIn","https://linkedin.com/in/jawher-sbabti"],["github","GitHub","https://github.com/jawher71998"],["document","CV (FR)",`${process.env.PUBLIC_URL}/CV_Jawher_Sbabti.pdf`],["document","CV (EN)",`${process.env.PUBLIC_URL}/CV_Jawher_Sbabti_EN.pdf`]],
     heroStats: [["4","Internships"],["6","Certifications"],["950","TOSA Score"],["2","Degrees"]],
     aboutTitle: "About Me", aboutSub: "My journey, values and vision",
@@ -290,7 +290,7 @@ const TXT = {
     errEmail: "This email address isn't valid. Check it and try again.",
     errSend: "Sending failed. Please try again, or email me directly at ",
     okSend: "Thanks! I'll get back to you as soon as possible.",
-    footerRole: "Data Analyst & Web Developer | Junior QA Tester",
+    footerRole: "Junior Data Analyst",
     footerTagline: "in Tunisia • Built with React.js",
     scrollTop: "Back to top",
   },
@@ -378,7 +378,7 @@ function Nav({ active, lang, setLang, tt }) {
       {["fr","en"].map(l=>(
         <button key={l} onClick={()=>setLang(l)}
           style={{
-            border:"none", cursor:"pointer", borderRadius:50, padding:mobile?"6px 12px":"4px 10px",
+            border:"none", cursor:"pointer", borderRadius:50, padding:mobile?"8px 14px":"4px 10px",
             fontSize:mobile?13:11, fontWeight:800, letterSpacing:0.5,
             background: lang===l ? grad : "transparent",
             color: lang===l ? "#fff" : C.secondary,
@@ -414,7 +414,7 @@ function Nav({ active, lang, setLang, tt }) {
         {/* Mobile: switch langue + hamburger */}
         <div style={{ display:"none", alignItems:"center", gap:10 }} className="nav-mobile-controls">
           {langSwitch(true)}
-          <button onClick={()=>setMenuOpen(!menuOpen)} aria-label="Menu" style={{ background:"none", border:"none", cursor:"pointer", fontSize:24, color:C.secondary, padding:0, lineHeight:1 }}>{menuOpen?"✕":"☰"}</button>
+          <button onClick={()=>setMenuOpen(!menuOpen)} aria-label="Menu" style={{ background:"none", border:"none", cursor:"pointer", fontSize:24, color:C.secondary, padding:"10px", margin:"-10px -10px -10px 0", lineHeight:1 }}>{menuOpen?"✕":"☰"}</button>
         </div>
       </div>
       {/* Mobile menu */}
@@ -424,14 +424,14 @@ function Nav({ active, lang, setLang, tt }) {
             <button key={id} onClick={() => go(id)} style={{ background:active===id?C.light:"none", border:"none", cursor:"pointer", fontWeight:700, fontSize:15, color:active===id?C.primary:C.secondary, textAlign:"left", padding:"9px 12px", borderRadius:10 }}>{l}</button>
           ))}
           <div style={{ display:"flex", gap:10, marginTop:8 }}>
-            <a href="https://linkedin.com/in/jawher-sbabti" target="_blank" rel="noreferrer" style={{ background:"#0077b5", color:"#fff", padding:"8px 14px", borderRadius:50, fontSize:13, fontWeight:700, textDecoration:"none" }}><Ic name="linkedin" size={13}/>LinkedIn</a>
-            <a href="https://github.com/jawher71998" target="_blank" rel="noreferrer" style={{ background:C.secondary, color:"#fff", padding:"8px 14px", borderRadius:50, fontSize:13, fontWeight:700, textDecoration:"none" }}><Ic name="github" size={13}/>GitHub</a>
+            <a href="https://linkedin.com/in/jawher-sbabti" target="_blank" rel="noreferrer" style={{ background:"#0077b5", color:"#fff", padding:"10px 16px", borderRadius:50, fontSize:13, fontWeight:700, textDecoration:"none" }}><Ic name="linkedin" size={13}/>LinkedIn</a>
+            <a href="https://github.com/jawher71998" target="_blank" rel="noreferrer" style={{ background:C.secondary, color:"#fff", padding:"10px 16px", borderRadius:50, fontSize:13, fontWeight:700, textDecoration:"none" }}><Ic name="github" size={13}/>GitHub</a>
           </div>
         </div>
       )}
       <style>{`
-        @media(min-width:1000px){ .brand-name{ display:inline-block!important; } }
-        @media(max-width:768px){
+        @media(min-width:1100px){ .brand-name{ display:inline-block!important; } }
+        @media(max-width:1099px){
           .nav-desktop{display:none!important}
           .nav-mobile-controls{display:flex!important}
         }
